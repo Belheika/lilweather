@@ -1,0 +1,54 @@
+@import url('./colors.css');
+@import url('./fonts.css');
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+.title-bar {
+    height: 68px;
+    background-color: #FFB1F3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10px;
+    color: #7E4360;
+    font-family: 'Pixelify Sans' ;
+    font-size: 14px;
+    font-weight: 600;
+    -webkit-app-region: drag;
+    border: 3px solid #7E4360;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    box-sizing: border-box;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+    -webkit-app-region: no-drag;
+}
+
+.control-btn {
+    all: unset;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    -webkit-app-region: no-drag;
+}
+
+.control-btn img {
+    width: 25px;
+    height: 25px;
+    image-rendering: pixelated;
+    display: block;
+}
+
+.app-title{
+font-size: xx-large;
+}
