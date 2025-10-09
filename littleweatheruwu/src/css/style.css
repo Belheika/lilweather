@@ -69,9 +69,11 @@ font-size: xx-large;
 .background-image {
     width: 100%;
     height: 100%;
-    object-fit: contain;
-    margin: 0;
-    padding: 0;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; /* En arrière-plan */
 }
 
 .footer {
@@ -83,4 +85,94 @@ font-size: xx-large;
     margin-top: -73px;
         position: relative;
         z-index: 2;
+}
+
+.weather-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2; /* Au-dessus de l'image de fond */
+}
+
+.weather-gif {
+    width: 300px;
+    height: 300px;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.temperature-display {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: 'Pixelify Sans', cursive;
+    font-size: 30px;
+    color: #7E4360;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 5px 10px;
+    border-radius: 10px;
+    z-index: 3;
+}
+
+/*
+.city-display {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-family: 'Pixelify Sans';
+    font-size: 27px;
+    color: #7E4360;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+*/
+
+.city-display {
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    font-family: 'Pixelify Sans';
+    font-size: 27px;
+    color: #7E4360;
+    padding: 5px 10px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.city-arrow {
+    width: 18px;
+    height: 18px;
+    image-rendering: pixelated;
+}
+
+.weather-message {
+    position: absolute;
+    bottom: 10px;
+    left: 25px;
+    font-family: 'Pixelify Sans', cursive;
+    font-size: 17px;
+    color: #7E4360;
+    opacity: 0.7;
+    white-space: nowrap;
+}
+
+.weather-advice {
+    position: absolute;
+    top: 50px;
+    left: 25px;
+    right: 15px;
+    font-family: 'Pixelify Sans', cursive;
+    font-size: 21px;
+    color: #7E4360;
+    opacity: 0.8;
+    word-wrap: break-word;
+    white-space: normal;
+    line-height: 1.4;
 }

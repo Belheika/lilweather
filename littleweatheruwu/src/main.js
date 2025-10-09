@@ -1,44 +1,42 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, ipcMain } = require('electron');
 require('dotenv').config();
 
 function createWindow() {
     const win = new BrowserWindow({
-        width: 400,
-        height: 600,
-        frame: false,
-        transparent: true,
-        resizable: false,
-        webPreferences: {
-            nodeIntegration: true,
-            contextIsolation: false
-        }
+            width: 400,
+            height: 600,
+            frame: false,
+            transparent: true,
+            resizable: false,
+            enableBlinkFeatures: 'Geolocation',
+        webPreferences: { nodeIntegration: true, contextIsolation: false }
     });
 
     win.loadFile('src/index.html');
 
-    // prepare data
-    const preloadData = {
-        apiKey: process.env.OPENWEATHER_API_KEY
-    };
+     win.webContents.session.setPermissionRequestHandler((webContents, permission, callback) => {
+            if (permission === 'geolocation') {
+                callback(true); // ← Autoriser la géolocalisation
+            } else {
+                callback(false);
+            }
+        });
 
-    // Inject data
+
+    // Inject API key
     win.webContents.executeJavaScript(`
-        window.APP_CONFIG = ${JSON.stringify(preloadData)};
-        console.log("Config loaded:", window.APP_CONFIG.apiKey ? "YES" : "NO");
+        window.APP_CONFIG = { apiKey: "${process.env.OPENWEATHER_API_KEY}" };
     `);
 
-    // for the devtools
+    // DevTools in separate window
     const devtools = new BrowserWindow();
     win.webContents.setDevToolsWebContents(devtools.webContents);
     win.webContents.openDevTools({ mode: 'detach' });
 
-    // for the button title bar
+    // Window controls
     ipcMain.on('window-control', (event, action) => {
-        if (action === 'minimize') {
-            win.minimize();
-        } else if (action === 'close') {
-            win.close();
-        }
+        if (action === 'minimize') win.minimize();
+        if (action === 'close') win.close();
     });
 }
 

@@ -21,14 +21,28 @@
 
 <div class="main-content">
     <img src="../src/images/pinkbckk.png" class="background-image">
+    <div class="main-content">
+        <img src="../src/images/pinkbckk.png" class="background-image">
+
+        <div class="weather-content">
+            <img id="weather-animation" class="weather-gif" src="" alt="Weather animation">
+            <div id="temperature" class="temperature-display">--°C</div>
+        </div>
+    </div>
 </div>
 
-<!-- Footer -->
 <div class="footer">
-    <!-- Ici tu mettras les infos supplémentaires -->
+    <div id="city-name" class="city-display">
+        <span id="city-text">--</span>
+        <img src="../src/images/arrow.png" class="city-arrow" alt="📍">
+    </div>
+    <div id="weather-message" class="weather-advice"></div>
+    <div class="weather-message">Look outside for more information</div>
 </div>
 
 
+<script src="./js/weather-advice.js"></script>
+<script src="./js/weather-display.js"></script>
 <script src="./js/title-bar.js"></script>
 <script src="./js/app.js"></script>
 </body>
