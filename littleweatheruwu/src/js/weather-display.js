@@ -44,16 +44,10 @@ const weatherGifs = {
 function updateWeatherGif(weatherData) {
     const weather = weatherData.list[0].weather[0];
     const main = weather.main;
-
-    console.log('🔍 Current directory:', window.location.pathname);
-    console.log('📁 Images folder should be at: ../images/');
-
     const gifPath = weatherGifs[main] || weatherGifs.Default;
-    console.log('🎬 Trying to load:', gifPath);
 
     const weatherGifElement = document.getElementById('weather-animation');
     if (weatherGifElement) {
-        // Test si l'image existe
         const img = new Image();
         img.onload = () => console.log('✅ GIF loaded successfully');
         img.onerror = () => console.log('❌ GIF failed to load');
@@ -85,5 +79,4 @@ function updateWeatherUI(weatherData) {
          cityTextElement.textContent = cityName;
      }
 
-    console.log('🌡️ Temperature:', temp + '°C');
 }

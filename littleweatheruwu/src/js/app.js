@@ -36,9 +36,9 @@ async function initWeather() {
         updateWeatherUI(weatherData);
 
         const advice = window.WeatherAdvice.generateDailyAdvice(weatherData);
-                const messageElement = document.getElementById('weather-message'); // ← CET ÉLÉMENT
+                const messageElement = document.getElementById('weather-message');
                 if (messageElement) {
-                    messageElement.textContent = advice; // ← AVEC LA NOUVELLE CLASSE
+                    messageElement.textContent = advice;
                 }
         } catch (error) {
         console.log('Error:', error);

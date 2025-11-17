@@ -16,24 +16,21 @@ function createWindow() {
 
      win.webContents.session.setPermissionRequestHandler((webContents, permission, callback) => {
             if (permission === 'geolocation') {
-                callback(true); // ← Autoriser la géolocalisation
+                callback(true);
             } else {
                 callback(false);
             }
         });
 
 
-    // Inject API key
     win.webContents.executeJavaScript(`
         window.APP_CONFIG = { apiKey: "${process.env.OPENWEATHER_API_KEY}" };
     `);
 
-    // DevTools in separate window
-    const devtools = new BrowserWindow();
+/*    const devtools = new BrowserWindow();
     win.webContents.setDevToolsWebContents(devtools.webContents);
-    win.webContents.openDevTools({ mode: 'detach' });
+    win.webContents.openDevTools({ mode: 'detach' });*/
 
-    // Window controls
     ipcMain.on('window-control', (event, action) => {
         if (action === 'minimize') win.minimize();
         if (action === 'close') win.close();
